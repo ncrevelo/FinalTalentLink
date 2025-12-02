@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0" version="29.1.0">
+  <diagram id="physical" name="Physical View">
+    <mxGraphModel dx="1097" dy="444" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="users" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;" value="Usuarios (Actores / Contratantes)" vertex="1">
+          <mxGeometry height="70" width="200" x="60" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;" value="Cliente Web (Browser)" vertex="1">
+          <mxGeometry height="70" width="160" x="300" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="vercel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;" value="Vercel / Next.js" vertex="1">
+          <mxGeometry height="110" width="190" x="500" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="firebaseCluster" parent="1" style="swimlane;whiteSpace=wrap;html=1;childLayout=stackLayout;horizontalStack=0;rounded=1;strokeColor=#82b366;fillColor=#d5e8d4;fontStyle=1;" value="Firebase Project" vertex="1">
+          <mxGeometry height="220" width="220" x="740" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" parent="firebaseCluster" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;" value="Firebase Auth" vertex="1">
+          <mxGeometry height="50" width="180" x="10" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="firestore" parent="firebaseCluster" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;" value="Cloud Firestore" vertex="1">
+          <mxGeometry height="50" width="180" x="10" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" parent="firebaseCluster" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;" value="Rules &amp; Indexes" vertex="1">
+          <mxGeometry height="40" width="180" x="10" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudinary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;" value="Cloudinary (Media Storage)" vertex="1">
+          <mxGeometry height="70" width="200" x="495" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="analytics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#b85450;fillColor=#f8cecc;" value="Observabilidad (Vercel Analytics / Firebase Logging)" vertex="1">
+          <mxGeometry height="70" width="230" x="530" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="browser">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="browser" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="vercel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="vercel" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="firebaseCluster" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="vercel" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="cloudinary" value="Subida media">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="vercel" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="analytics" value="Logs / métricas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="firebaseCluster" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="analytics" value="Eventos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

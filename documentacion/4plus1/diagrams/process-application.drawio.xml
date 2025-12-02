@@ -1,0 +1,92 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0" version="29.1.0">
+  <diagram id="process-application" name="Aplicación a oferta">
+    <mxGraphModel dx="1097" dy="444" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;" value="Actor UI" vertex="1">
+          <mxGeometry height="60" width="150" x="30" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="hook" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;" value="useActorApplications" vertex="1">
+          <mxGeometry height="60" width="190" x="280" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="service" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#d79b00;fillColor=#ffe6cc;" value="ActorJobService" vertex="1">
+          <mxGeometry height="60" width="170" x="540" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="firestore" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;" value="Firestore (jobs, jobApplications)" vertex="1">
+          <mxGeometry height="80" width="230" x="820" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" parent="1" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#d79b00;" value="¿Ya existe postulación?" vertex="1">
+          <mxGeometry height="80" width="180" x="520" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="errorNode" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#b85450;fillColor=#f8cecc;" value="Notificar duplicado" vertex="1">
+          <mxGeometry height="50" width="190" x="310" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="create" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;" value="Crear jobApplication + timeline" vertex="1">
+          <mxGeometry height="60" width="230" x="740" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="metrics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;" value="Actualizar métricas / contadores" vertex="1">
+          <mxGeometry height="60" width="230" x="700" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="success" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;" value="Retornar éxito y refrescar UI" vertex="1">
+          <mxGeometry height="60" width="220" x="80" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="ui" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="hook" value="click Postular">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="hook" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="service" value="applyToJob">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="service" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="firestore" value="consultas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="firestore" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="decision" value="resultado">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="decision" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="errorNode" value="Sí">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="245" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="errorNode" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="hook">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="405" y="205" />
+              <mxPoint x="400" y="205" />
+            </Array>
+            <mxPoint x="375" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="decision" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="create" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="create" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="metrics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="metrics" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="hook">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="340" />
+              <mxPoint x="50" y="170" />
+              <mxPoint x="330" y="170" />
+              <mxPoint x="330" y="140" />
+            </Array>
+            <mxPoint x="375" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge10" edge="1" parent="1" source="hook" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="success">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="375" y="180" />
+              <mxPoint x="190" y="180" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

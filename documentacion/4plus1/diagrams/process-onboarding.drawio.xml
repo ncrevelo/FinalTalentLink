@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0" version="29.1.0">
+  <diagram id="process-onboarding" name="Onboarding Wizard">
+    <mxGraphModel dx="1097" dy="444" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;fillColor=#dae8fc;" value="Inicio Wizard" vertex="1">
+          <mxGeometry height="70" width="140" x="80" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="role" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;" value="Paso 1: Seleccionar rol" vertex="1">
+          <mxGeometry height="60" width="200" x="270" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="form" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;" value="Paso 2: Completar formulario (Actor/Hirer)" vertex="1">
+          <mxGeometry height="60" width="240" x="520" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="submit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#d79b00;fillColor=#ffe6cc;" value="submitOnboarding" vertex="1">
+          <mxGeometry height="60" width="180" x="950" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="actorService" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;" value="completeActorOnboarding" vertex="1">
+          <mxGeometry height="50" width="220" x="780" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="hirerService" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;" value="completeHirerOnboarding" vertex="1">
+          <mxGeometry height="50" width="220" x="980" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="firestore" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;" value="Firestore (talentlink_users)" vertex="1">
+          <mxGeometry height="60" width="220" x="780" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="confirm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#6c8ebf;" value="Paso 3: Confirmación" vertex="1">
+          <mxGeometry height="60" width="200" x="520" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="refresh" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#d79b00;" value="refreshOnboardingStatus" vertex="1">
+          <mxGeometry height="60" width="200" x="270" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="redirect" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#9673a6;fillColor=#e1d5e7;" value="Redirigir a dashboard correspondiente" vertex="1">
+          <mxGeometry height="60" width="200" x="40" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="role">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="role" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="form">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="form" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="submit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="submit" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="actorService" value="Actor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="submit" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="hirerService" value="Hirer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="actorService" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="firestore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="hirerService" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="firestore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="firestore" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="confirm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="confirm" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="refresh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge10" edge="1" parent="1" source="refresh" style="edgeStyle=orthogonalEdgeStyle;endArrow=classic;endFill=1;" target="redirect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
